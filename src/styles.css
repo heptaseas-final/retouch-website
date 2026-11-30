@@ -13,7 +13,7 @@
    --------------------------------------------------------------------------- */
 
 :root {
-  --magenta-50: #faf2f4; /* page */
+  --magenta-50: #f5ecef; /* page, sampled from Figma */
   --magenta-100: #f7e8ee; /* soft fill */
   --magenta-200: #f3e1e8; /* card tint, ticket fill */
   --magenta-300: #d9a9bc; /* sparkles, hairlines. decorative */
@@ -201,255 +201,119 @@ video {
   max-width: 34ch;
 }
 
-/* ---------------------------------------------------------------------------
-   Signature: the mirror sheen
-   The app icon is a glass mirror with a single diagonal gloss running across
-   it. That gloss is the one decorative motif the site keeps from the old
-   look, and it stays on the phone glass only. The button is flat plum now,
-   so the ticket reads as paper rather than as something polished.
-   --------------------------------------------------------------------------- */
-
-.sheen {
-  position: relative;
-  overflow: hidden;
-  isolation: isolate;
-}
-
-.sheen::after {
-  content: "";
-  position: absolute;
-  inset: -40%;
-  z-index: 2;
-  pointer-events: none;
-  background: linear-gradient(
-    115deg,
-    rgb(255 255 255 / 0) 42%,
-    rgb(255 255 255 / 0.42) 50%,
-    rgb(255 255 255 / 0) 58%
-  );
-  transform: translateX(-60%);
-}
+/* ===========================================================================
+   LANDING PAGE (Figma redesign)
+   Everything from here down to "Article pages" was rewritten to match the
+   Figma frame. Sections, in page order:
+     1. Buttons & App Store badge      6. Features zig-zag
+     2. Header (floating pill)         7. Ribbon divider
+     3. Footer                         8. Ticket
+     4. Ambient glow (scroll anim)     9. Reviews
+     5. Asset placeholders, hero, hook 10. Team
+   =========================================================================== */
 
 /* ---------------------------------------------------------------------------
-   Ornaments
-
-   Decoration only. Each piece is aria-hidden in the markup, takes its colour
-   from the element that places it, sits at z-index 0 behind content, and never
-   covers text or a tap target. The heavier pieces shrink or disappear on
-   phones, near the bottom of this file.
-   --------------------------------------------------------------------------- */
-
-/* Two concentric hairlines, 1.5px at 45% and 1px at 28% inset by 8px. CSS
-   rather than SVG so neither line thins on a box of changing proportion. */
-.hairline-frame {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  border: 1.5px solid rgb(150 60 96 / 0.45);
-  border-radius: var(--radius-lg);
-}
-
-.hairline-frame::after {
-  content: "";
-  position: absolute;
-  inset: 8px;
-  border: 1px solid rgb(150 60 96 / 0.28);
-  border-radius: calc(var(--radius-lg) - 0.5rem);
-}
-
-.corner-curls {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  color: var(--magenta-500);
-}
-
-.corner-curl {
-  position: absolute;
-  width: 18px;
-  height: 18px;
-}
-
-.corner-curl-tl {
-  top: 15px;
-  left: 15px;
-}
-
-.corner-curl-tr {
-  top: 15px;
-  right: 15px;
-  rotate: 90deg;
-}
-
-.corner-curl-br {
-  right: 15px;
-  bottom: 15px;
-  rotate: 180deg;
-}
-
-.corner-curl-bl {
-  bottom: 15px;
-  left: 15px;
-  rotate: 270deg;
-}
-
-.sparkle {
-  display: inline-block;
-  flex: none;
-  vertical-align: middle;
-}
-
-.wax-seal {
-  display: block;
-  color: var(--magenta-600);
-  filter: drop-shadow(0 2px 4px rgb(90 10 40 / 0.18));
-}
-
-/* The features' single ornament: a perforated stamp edge on the one unframed
-   clip. Every clip on the site is square, so a 1:1 mask keeps each
-   perforation circular instead of stretching it into an oval. The stroke runs
-   along the very edge of the viewBox, so half of each round cap falls outside
-   and what remains bites into the edge.
-
-   The mask clips the card's shadow along with everything else, which is right
-   here: a stamp is flat paper, so the shadow and the rounded corners go. */
-.stamp-edge {
-  --stamp: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cmask id='p'%3E%3Crect width='100' height='100' fill='%23fff'/%3E%3Crect width='100' height='100' fill='none' stroke='%23000' stroke-width='6.4' stroke-dasharray='0 9.8' stroke-linecap='round'/%3E%3C/mask%3E%3Crect width='100' height='100' fill='%23fff' mask='url(%23p)'/%3E%3C/svg%3E");
-  -webkit-mask-image: var(--stamp);
-  mask-image: var(--stamp);
-  -webkit-mask-size: 100% 100%;
-  mask-size: 100% 100%;
-  -webkit-mask-repeat: no-repeat;
-  mask-repeat: no-repeat;
-}
-
-.media-card.stamp-edge {
-  border-radius: 0;
-
-  /* box-shadow is painted inside the mask and gets clipped away with it. A
-     drop-shadow filter is applied after masking, so it traces the perforated
-     silhouette instead, which is what keeps the scallops legible where the
-     clip's own artwork is nearly white against a nearly white page. */
-  box-shadow: none;
-  filter: drop-shadow(0 1px 2px rgb(90 10 40 / 0.22));
-}
-
-/* The hook's and the roadmap's one ornament each. Both are inline or block
-   flow rather than absolutely positioned, so neither can land on text. */
-.hook-sparkle {
-  display: block;
-  margin-bottom: var(--space-sm);
-  color: var(--magenta-300);
-}
-
-.eyebrow .sparkle {
-  margin-left: 0.6em;
-  color: var(--magenta-300);
-}
-
-/* ---------------------------------------------------------------------------
-   Buttons
+   1. Buttons & App Store badge
    --------------------------------------------------------------------------- */
 
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: var(--space-xs);
   min-height: 3rem;
   padding: 0.75rem 1.75rem;
   border: 0;
   border-radius: var(--radius-pill);
   font: inherit;
   font-weight: 600;
-  text-decoration: none;
   cursor: pointer;
-}
-
-.btn-primary {
-  background: var(--magenta-500);
-  color: var(--surface);
-  box-shadow: var(--shadow-soft);
-  transition: transform 180ms ease, box-shadow 180ms ease,
-    background-color 180ms ease;
-}
-
-.btn-primary:hover {
-  background: var(--magenta-600);
-  transform: translateY(-2px);
-  box-shadow: var(--shadow-lift);
-}
-
-.btn-primary:active {
-  background: var(--magenta-700);
-  transform: translateY(0);
-  box-shadow: var(--shadow-soft);
 }
 
 .btn-disabled {
   background: var(--magenta-200);
   color: var(--magenta-600);
   cursor: not-allowed;
-  box-shadow: none;
+}
+
+.app-store-link {
+  display: inline-block;
+  border-radius: 0.6rem;
+  transition: transform 180ms ease, opacity 180ms ease;
+}
+
+.app-store-link:hover {
+  transform: translateY(-2px);
+  opacity: 0.92;
+}
+
+.app-store-badge {
+  display: block;
+  width: auto;
+  height: 3.25rem;
+}
+
+/* Hero: the big black badge bottom-right of the hero. */
+.cta-hero .app-store-badge {
+  height: clamp(3rem, 2.4rem + 1.6vw, 4.1rem);
 }
 
 /* ---------------------------------------------------------------------------
-   Header and footer
+   2. Header: a floating white pill with a plum "shelf" shadow under it
    --------------------------------------------------------------------------- */
 
 .site-header {
   position: sticky;
   top: 0;
-  z-index: 10;
-  background: rgb(250 242 244 / 0.82);
-  backdrop-filter: blur(12px);
-  border-bottom: 1px solid rgb(150 60 96 / 0.18);
+  z-index: 20;
+  padding-top: clamp(0.75rem, 2vw, 1.75rem);
 }
 
-.site-header .container {
-  display: flex;
+.header-pill {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
   align-items: center;
-  justify-content: space-between;
   gap: var(--space-md);
-  min-height: 4rem;
+  min-height: 4.25rem;
+  padding: 0.5rem clamp(1rem, 3vw, 2.5rem);
+  border-radius: var(--radius-pill);
+  background: rgb(255 255 255 / 0.94);
+  backdrop-filter: blur(12px);
+  /* The darker line under the pill in Figma. */
+  box-shadow:
+    0 3px 0 rgb(150 60 96 / 0.55),
+    0 10px 24px rgb(90 10 40 / 0.06);
 }
 
 .brand {
   display: inline-flex;
   align-items: center;
-  /* Matches .site-nav a, keeping the hit area at the 44px minimum. */
+  gap: 0.85rem;
   min-height: 2.75rem;
-  gap: 0.6rem;
   font-size: var(--step-1);
   font-weight: 700;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.01em;
   color: var(--magenta-500);
   text-decoration: none;
 }
 
 .brand-mark {
-  width: 2rem;
-  height: 2rem;
-  border-radius: 0.6rem;
+  width: 2.6rem;
+  height: 2.6rem;
+  border-radius: 50%;
   flex: none;
 }
 
 .site-nav {
   display: flex;
   align-items: center;
-  gap: var(--space-md);
+  gap: clamp(0.75rem, 3vw, 3rem);
   font-size: var(--step--1);
-  font-weight: 500;
 }
 
 .site-nav a {
   display: inline-flex;
   align-items: center;
-  /* Keeps the hit area at or above the 24px WCAG 2.2 minimum target size. */
   min-height: 2.75rem;
-  padding-inline: 0.25rem;
   color: var(--magenta-600);
   text-decoration: none;
 }
@@ -460,10 +324,27 @@ video {
   text-decoration: underline;
 }
 
+/* Phones: logo on its own row, links centred underneath. */
+@media (max-width: 40rem) {
+  .header-pill {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    gap: 0;
+    border-radius: var(--radius-lg);
+  }
+  .site-nav {
+    gap: 1.1rem;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   3. Footer: one plum rule, as in Figma
+   --------------------------------------------------------------------------- */
+
 .site-footer {
   margin-top: var(--space-2xl);
-  border-top: 1px solid rgb(150 60 96 / 0.2);
-  padding-block: var(--space-lg);
+  border-top: 2px solid var(--magenta-600);
+  padding-block: var(--space-lg) var(--space-xl);
   font-size: var(--step--1);
   color: var(--magenta-600);
 }
@@ -496,248 +377,370 @@ video {
 }
 
 /* ---------------------------------------------------------------------------
-   Phone frame
+   4. Ambient glow
+   A fixed layer behind the whole page. AmbientGlow.tsx writes --glow-p
+   (0 â†’ 1, top of page â†’ ticket), --glow-sway (-1 â†’ 1) and --glow-fade
+   (1 â†’ 0 after the ticket) onto it while scrolling. Every blob reads those
+   variables, so all motion is defined here: tweak the numbers to taste.
    --------------------------------------------------------------------------- */
 
-.phone {
-  --phone-width: 11rem;
-  position: relative;
-  width: var(--phone-width);
-  aspect-ratio: 9 / 19.5;
-  flex: none;
-  padding: 0.5rem;
-  border-radius: 2.6rem;
-  background: linear-gradient(160deg, #d9d2d6 0%, #8e8489 45%, #cfc7cc 100%);
-  box-shadow: var(--shadow-lift);
-}
+.ambient-glow {
+  --glow-p: 0;
+  --glow-sway: 0;
+  --glow-fade: 1;
+  --glow-color: 168 72 112; /* plum, rgb triplet */
 
-.phone-screen {
-  position: relative;
-  width: 100%;
-  height: 100%;
+  position: fixed;
+  inset: 0;
+  z-index: -1;
   overflow: hidden;
-  border-radius: 2.15rem;
-  background: var(--magenta-900);
+  pointer-events: none;
+  opacity: var(--glow-fade);
+  transition: opacity 400ms ease;
 }
 
-.phone-screen video,
-.phone-screen img {
+.glow {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(
+    closest-side,
+    rgb(var(--glow-color) / 0.9) 0%,
+    rgb(var(--glow-color) / 0.45) 55%,
+    rgb(var(--glow-color) / 0) 100%
+  );
+  filter: blur(40px);
+  will-change: translate, opacity;
+  /* The lag that makes the motion feel floaty instead of glued to scroll. */
+  transition:
+    translate 900ms cubic-bezier(0.22, 0.61, 0.36, 1),
+    opacity 900ms ease;
+  animation: glow-breathe 14s ease-in-out infinite;
+}
+
+/* Left blob: strong next to the hero and the mirror, then drifts up and out. */
+.glow-left {
+  left: -26vw;
+  top: -5vh;
+  width: 42vw;
+  height: 115vh;
+  translate:
+    calc(var(--glow-sway) * 3vw - var(--glow-p) * 6vw)
+    calc(38vh - var(--glow-p) * 70vh);
+  opacity: calc(1 - var(--glow-p) * 0.55);
+}
+
+/* Right blob: faint at the top, swells beside Overall Check and the widget. */
+.glow-right {
+  right: -26vw;
+  top: 0;
+  width: 40vw;
+  height: 110vh;
+  translate:
+    calc(var(--glow-sway) * -3vw + 6vw - var(--glow-p) * 8vw)
+    calc(45vh - var(--glow-p) * 55vh);
+  opacity: calc(0.3 + var(--glow-p) * 0.7);
+  animation-delay: -5s;
+}
+
+/* A softer, lighter second glow low on the left, for the mid-page features. */
+.glow-left-low {
+  --glow-color: 196 130 158;
+  left: -22vw;
+  top: 45vh;
+  width: 34vw;
+  height: 80vh;
+  translate: 0 calc(30vh - var(--glow-p) * 45vh);
+  opacity: calc(0.25 + var(--glow-sway) * 0.2);
+  animation-delay: -9s;
+}
+
+@keyframes glow-breathe {
+  0%,
+  100% {
+    scale: 1;
+  }
+  50% {
+    scale: 1.08 1.04;
+  }
+}
+
+/* Reduced motion: blobs stay where they are and stop breathing. */
+.ambient-glow.is-static .glow {
+  translate: 0 0;
+  transition: none;
+  animation: none;
+}
+
+@media (max-width: 48rem) {
+  .glow {
+    filter: blur(28px);
+  }
+  .glow-left,
+  .glow-right {
+    width: 55vw;
+  }
+  .glow-left {
+    left: -42vw;
+  }
+  .glow-right {
+    right: -42vw;
+  }
+  .glow-left-low {
+    display: none;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   5a. Asset placeholders (src/components/AssetSlot.tsx)
+   A dashed box at the real aspect ratio until the file is dropped in.
+   --------------------------------------------------------------------------- */
+
+.asset-slot {
+  display: block;
   width: 100%;
-  height: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+video.asset-slot {
   object-fit: cover;
 }
 
-.phone-island {
-  position: absolute;
-  top: 0.6rem;
-  left: 50%;
-  translate: -50% 0;
-  z-index: 3;
-  width: 32%;
-  height: 1.3rem;
-  border-radius: var(--radius-pill);
-  background: #0d0d0f;
-}
-
-.phone-tilt-left {
-  rotate: -8deg;
-}
-
-.phone-tilt-right {
-  rotate: 5deg;
-}
-
-@media (min-width: 30rem) {
-  .phone {
-    --phone-width: 13rem;
-  }
-  .media-missing {
-    width: 13rem;
-  }
-}
-
-@media (min-width: 52rem) {
-  .phone {
-    --phone-width: 15rem;
-  }
-  .media-missing {
-    width: 15rem;
-  }
-}
-
-/* ---------------------------------------------------------------------------
-   Hero
-   --------------------------------------------------------------------------- */
-
-.hero {
-  position: relative;
-}
-
-/* The one gradient the direction allows: a soft white glow behind the hero,
-   so the paper reads as lit rather than washed. */
-.hero::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background: radial-gradient(
-    70% 62% at 50% 34%,
-    rgb(255 255 255 / 0.92) 0%,
-    rgb(255 255 255 / 0) 72%
-  );
-}
-
-.hero-frame {
-  position: relative;
+.asset-placeholder {
   display: grid;
-  gap: var(--space-xl);
-  align-items: center;
-  padding: var(--space-lg) var(--space-md);
+  place-content: center;
+  gap: 0.4rem;
+  padding: var(--space-sm);
+  border: 2px dashed var(--magenta-400);
+  border-radius: var(--radius-md);
+  background:
+    repeating-linear-gradient(
+      -45deg,
+      rgb(255 255 255 / 0.55) 0 12px,
+      rgb(255 255 255 / 0.3) 12px 24px
+    );
+  color: var(--magenta-600);
+  text-align: center;
+  overflow: hidden;
 }
 
-/* Content clears the frame, the curls and the sparkles, which all sit at 0. */
-.hero-copy,
-.hero-stage {
-  position: relative;
-  z-index: 1;
+.asset-placeholder-label {
+  font-size: var(--step--1);
+  font-weight: 600;
+  line-height: 1.3;
 }
 
-.hero-sparkles {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  color: var(--magenta-300);
+.asset-placeholder-path {
+  font-size: 0.7rem;
+  line-height: 1.3;
+  word-break: break-all;
+  opacity: 0.75;
 }
 
-.hero-sparkles .sparkle {
-  position: absolute;
+/* Phone mockups: exported upright, rotated here by --tilt (set in Home.tsx
+   from content.ts). Placeholders get the rounded phone outline. */
+.phone-tilt {
+  rotate: var(--tilt, 0deg);
 }
 
-.hero-sparkles .sparkle:nth-child(1) {
-  top: 7%;
-  right: 9%;
+.phone-tilt .asset-placeholder {
+  border-radius: 2.4rem;
 }
 
-.hero-sparkles .sparkle:nth-child(2) {
-  top: 15%;
-  right: 16%;
-  color: var(--magenta-400);
+/* Sections jumped to from the header clear the sticky pill. */
+.home section[id] {
+  scroll-margin-top: 7rem;
 }
 
-.hero-sparkles .sparkle:nth-child(3) {
-  bottom: 8%;
-  left: 7%;
-}
-
-.hero-seal {
-  position: absolute;
-  right: var(--space-md);
-  bottom: var(--space-md);
-  z-index: 1;
-}
-
-.hero-title {
-  font-size: var(--step-4);
-  color: var(--magenta-900);
-  max-width: 14ch;
-}
-
-.hero-wordmark {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.75rem;
-  margin-bottom: var(--space-md);
-}
-
-.hero-wordmark img {
-  width: 3.25rem;
-  height: 3.25rem;
-  border-radius: 0.9rem;
-}
-
-.hero-wordmark span {
+.section-title {
   font-size: var(--step-3);
-  font-weight: 700;
-  letter-spacing: -0.04em;
   color: var(--magenta-500);
 }
 
-.hero-copy {
+/* ---------------------------------------------------------------------------
+   5b. Hero: title bottom-left, phones centre, italic copy + badge right
+   --------------------------------------------------------------------------- */
+
+.hero {
+  padding-block: var(--space-xl) var(--space-lg);
+}
+
+.hero-grid {
+  display: grid;
+  gap: var(--space-lg);
+}
+
+.hero-title {
+  position: relative;
+  z-index: 1; /* "with Re-touch" overlaps the phones image, as in Figma */
+  font-size: clamp(2.3rem, 1.4rem + 2.6vw, 3.5rem);
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+  color: var(--magenta-500);
+  text-wrap: initial;
+}
+
+/* One span per line, so the breaks match Figma exactly at every width. */
+.hero-title-line {
+  display: block;
+  white-space: nowrap;
+}
+
+.hero-media {
+  width: min(100%, 32rem);
+  justify-self: center;
+}
+
+.hero-aside {
   display: flex;
   flex-direction: column;
-  gap: var(--space-md);
-  align-items: start;
+  gap: var(--space-lg);
+  align-items: flex-start;
 }
 
-.hero-stage {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: var(--space-md);
-  padding-block: var(--space-md);
-}
-
-/* One visual only on a narrow screen. Matches any slot type, framed clip or
-   placeholder, so the hero never shows two cramped halves side by side. */
-.hero-stage > *:nth-child(2) {
-  display: none;
-}
-
-@media (min-width: 48rem) {
-  .hero .lede {
-    font-size: var(--step-2);
-  }
-
-  .hero-stage > *:nth-child(2) {
-    display: block;
-    margin-left: -3.5rem;
-    margin-top: 3rem;
-  }
+.hero-lede {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(1.4rem, 1rem + 1.1vw, 2rem);
+  line-height: 1.02;
+  color: var(--magenta-500);
+  max-width: 19ch;
 }
 
 @media (min-width: 60rem) {
-  .hero-frame {
-    grid-template-columns: 1fr 1fr;
+  .hero {
+    padding-block: var(--space-2xl) var(--space-xl);
   }
+
+  .hero-grid {
+    grid-template-columns: 1fr minmax(0, 1.25fr) 1fr;
+    align-items: stretch;
+    gap: 0;
+    min-height: 34rem;
+  }
+
   .hero-title {
-    font-size: var(--step-4);
+    align-self: end;
+    /* lets the last line run under the phones like the design */
+    margin-right: -6rem;
+  }
+
+  .hero-media {
+    align-self: center;
+    width: 100%;
+    margin-top: -4rem;
+  }
+
+  .hero-aside {
+    align-items: flex-end;
+    justify-content: space-between;
+    text-align: right;
+    padding-left: var(--space-md);
   }
 }
 
 /* ---------------------------------------------------------------------------
-   Hook
+   5c. Hook: mirror left, question in the middle, tilted phone right
    --------------------------------------------------------------------------- */
 
 .hook {
+  padding-block: var(--space-xl);
+}
+
+.hook-grid {
+  display: grid;
+  gap: var(--space-lg);
+  justify-items: center;
   text-align: center;
+}
+
+.hook-mirror {
+  width: min(70%, 24rem);
+}
+
+.hook-copy {
+  display: grid;
+  gap: var(--space-lg);
 }
 
 .hook-question {
   font-size: var(--step-3);
-  color: var(--magenta-900);
+  line-height: 1.05;
+  color: var(--magenta-500);
+  max-width: 11ch;
   margin-inline: auto;
-  max-width: 18ch;
 }
 
 .hook-answer {
-  margin-top: var(--space-md);
-  margin-inline: auto;
   font-family: var(--font-serif);
   font-style: italic;
   font-size: var(--step-1);
-  color: var(--magenta-600);
-  max-width: 30ch;
+  line-height: 2.1;
+  color: var(--magenta-500);
+  max-width: 12ch;
+  margin-inline: auto;
+}
+
+.hook-phone {
+  width: min(55%, 15rem);
+}
+
+@media (min-width: 60rem) {
+  .hook-grid {
+    grid-template-columns: 1.1fr 0.8fr 1fr;
+    align-items: start;
+    gap: 0;
+    text-align: initial;
+  }
+
+  .hook-mirror {
+    width: 100%;
+    max-width: 27rem;
+    justify-self: end;
+    margin-right: -3rem; /* sits right up against the heading */
+  }
+
+  .hook-copy {
+    padding-top: 7rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  .hook-question {
+    text-align: right;
+    margin-inline: 0 0;
+    justify-self: end;
+  }
+
+  .hook-answer {
+    text-align: center;
+    justify-self: end;
+    margin-right: 0;
+  }
+
+  .hook-phone {
+    width: 15.5rem;
+    max-width: none;
+    margin-top: 9rem;
+    justify-self: center;
+  }
 }
 
 /* ---------------------------------------------------------------------------
-   Features
+   6. Features zig-zag
+   media-left  : phone left, text right (right-aligned)
+   media-right : text left (left-aligned), phone right
+   stacked     : wide card on top, centred text (Steady View)
    --------------------------------------------------------------------------- */
+
+.features {
+  padding-block: var(--space-xl);
+}
 
 .feature-list {
   display: grid;
-  gap: var(--space-xl);
+  gap: var(--space-2xl);
+  max-width: 62rem;
 }
 
 .feature {
@@ -747,262 +750,402 @@ video {
   justify-items: center;
 }
 
-.feature-copy {
-  display: grid;
-  gap: var(--space-xs);
-  justify-items: start;
-  max-width: 28ch;
+.feature-media {
+  position: relative;
+  width: min(60%, 15rem);
 }
 
-.feature-label {
-  font-size: var(--step-2);
+.feature-copy {
+  display: grid;
+  gap: var(--space-sm);
+  justify-items: center;
+  max-width: 32rem;
+  text-align: center;
+}
+
+.feature-title {
+  font-size: clamp(2rem, 1.2rem + 2.4vw, 3.3rem);
+  letter-spacing: -0.015em;
   color: var(--magenta-500);
 }
 
-.feature-caption {
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-size: var(--step-1);
-  color: var(--magenta-600);
+.feature-body {
+  font-size: clamp(1.1rem, 0.85rem + 0.85vw, 1.7rem);
+  line-height: 1.85;
+  color: var(--magenta-500);
+  max-width: 15.5em;
+}
+
+/* Steady View card */
+.feature--stacked .feature-media {
+  width: min(100%, 41rem);
+}
+
+.feature--stacked .asset-slot {
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+.feature--stacked .feature-copy {
+  max-width: 46rem;
+}
+
+.feature--stacked .feature-body {
+  max-width: 30em;
+}
+
+/* "Enjoy a more stabilized view" bubble on the Steady View card. Delete it
+   (and `bubble` in content.ts) if your exported video already shows it. */
+.feature-bubble {
+  position: absolute;
+  left: 18%;
+  top: 35%;
+  z-index: 1;
+  padding: 0.55rem 1.1rem;
+  border-radius: var(--radius-sm);
+  background: rgb(160 62 104 / 0.92);
+  color: var(--surface);
+  font-size: clamp(0.85rem, 0.7rem + 0.5vw, 1.15rem);
+  line-height: 1.3;
+  text-align: center;
+  width: max-content;
+  max-width: 16ch;
 }
 
 @media (min-width: 52rem) {
-  .feature {
+  .feature-list {
+    gap: var(--space-xl);
+  }
+
+  .feature--media-left,
+  .feature--media-right {
     grid-template-columns: 1fr 1fr;
-    justify-items: center;
+    justify-items: stretch;
   }
-  .feature-copy {
+
+  .feature--media-left .feature-media,
+  .feature--media-right .feature-media {
+    width: min(100%, 15.5rem);
+  }
+
+  /* Phone left, text right & right-aligned */
+  .feature--media-left .feature-media {
+    justify-self: center;
+  }
+  .feature--media-left .feature-copy {
+    justify-self: end;
+    justify-items: end;
+    text-align: right;
+  }
+
+  /* Text left & left-aligned, phone right */
+  .feature--media-right .feature-media {
+    order: 2;
+    justify-self: center;
+  }
+  .feature--media-right .feature-copy {
     justify-self: start;
+    justify-items: start;
+    text-align: left;
   }
-  .feature-reverse .feature-media {
-    order: -1;
+
+  /* Each text block sits a bit lower than its phone's centre in Figma. */
+  .feature--media-left .feature-copy {
+    align-self: start;
+    margin-top: 6rem;
   }
-}
-
-/* An unframed clip: used when the footage already shows a phone in a scene. */
-.media-card {
-  width: 100%;
-  max-width: 22rem;
-  border-radius: var(--radius-lg);
-  background: var(--magenta-900);
-  box-shadow: var(--shadow-lift);
-}
-
-.media-card video,
-.media-card img {
-  width: 100%;
-  height: auto;
-  border-radius: inherit;
+  .feature--media-right .feature-copy {
+    align-self: center;
+  }
 }
 
 /* ---------------------------------------------------------------------------
-   Media slot placeholder
+   7. Ribbon divider (HTML/CSS, full bleed)
+   Two bands, each wider than the screen (--band-w), centred and rotated in
+   opposite directions. .ribbon clips everything that sticks out sideways, so
+   the bands always run past both screen edges without a horizontal scrollbar.
+   The text inside is one long nowrap line centred in its band, so it is
+   cropped by the band edges, never by a box in the middle of the page.
    --------------------------------------------------------------------------- */
 
-.media-missing {
-  display: grid;
-  place-content: center;
-  gap: var(--space-xs);
-  width: 11rem;
-  aspect-ratio: 9 / 19.5;
-  padding: var(--space-md);
-  border: 2px dashed var(--magenta-300);
-  border-radius: 2.6rem;
-  background: var(--magenta-100);
-  text-align: center;
+.ribbon {
+  --band-w: 112vw;
+  --band-h: clamp(2.6rem, 1.6rem + 3vw, 4.5rem);
+  --ribbon-font: clamp(1.3rem, 0.7rem + 1.9vw, 2.7rem);
+
+  position: relative;
+  width: 100%;
+  /* Tall enough for both rotated bands, so nothing is clipped top/bottom. */
+  height: calc(var(--band-h) * 1.6 + 6vw);
+  margin-block: var(--space-lg);
+  overflow: hidden; /* clips the 112vw bands: no horizontal scrollbar */
 }
 
-.media-missing strong {
-  color: var(--magenta-500);
-  font-size: var(--step-0);
+.ribbon-band {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: var(--band-w);
+  height: var(--band-h);
+  display: flex;
+  align-items: center;
+  justify-content: center; /* the overflowing text is cropped evenly on both sides */
+  overflow: hidden;
+  translate: -50% -50%;
+  border-block: 1.5px solid rgb(45 8 25 / 0.6);
 }
 
-.media-missing span {
-  color: var(--magenta-600);
-  font-size: var(--step--1);
-  line-height: 1.4;
-}
-
-/* ---------------------------------------------------------------------------
-   Smooth zoom band
-   --------------------------------------------------------------------------- */
-
-.smooth {
-  background: var(--magenta-900);
-  color: var(--magenta-100);
-  text-align: center;
-}
-
-.smooth p {
+.ribbon-text {
+  flex: none;
+  white-space: nowrap;
   font-family: var(--font-serif);
   font-style: italic;
-  font-size: var(--step-3);
-  line-height: 1.15;
-  margin-inline: auto;
-  max-width: 20ch;
+  font-size: var(--ribbon-font);
+  line-height: 1;
+  color: #f8e6ee;
+  /* Moves the text a little so the two bands don't line up word for word. */
+  translate: var(--text-shift, 0) 0.05em;
+}
+
+/* Back band: lighter, from top-left down to bottom-right. */
+.ribbon-band--back {
+  background: #a0637f;
+  rotate: 3deg;
+  --text-shift: -6%;
+}
+
+/* Front band: darker, from bottom-left up to top-right, drawn on top. */
+.ribbon-band--front {
+  z-index: 1;
+  background: #7b3654;
+  rotate: -1.5deg;
+  --text-shift: 4%;
+}
+
+/* Belt and braces: nothing on the landing page can cause sideways scrolling.
+   `clip` (unlike `hidden`) doesn't create a scroll container. */
+.home {
+  overflow-x: clip;
 }
 
 /* ---------------------------------------------------------------------------
-   Roadmap
+   8. Ticket (image asset + real App Store badge on top)
+   The exported ticket PNG is already tilted (about 5deg), so the wrapper is
+   not rotated. The badge is placed in the empty bottom-right box of the
+   artwork and rotated by the same --art-tilt, so it lines up with the
+   "Location / When" row and stays inside the ticket border.
    --------------------------------------------------------------------------- */
 
-.roadmap-line {
-  font-size: var(--step-2);
-  color: var(--magenta-900);
-  max-width: 24ch;
+.ticket-section {
+  padding-block: var(--space-xl);
 }
 
-.roadmap-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
-  gap: var(--space-sm);
+.ticket {
+  /* Tune these 4 numbers if your export is cropped differently.
+     They are measured on the PNG's own box (left/top = centre of the badge). */
+  --art-tilt: 4.9deg;   /* tilt baked into the PNG */
+  --badge-x: 83.9%;     /* centre of the empty box, from the left */
+  --badge-y: 77%;       /* centre of the empty box, from the top  */
+  --badge-w: 15.5%;     /* badge width, ~60% of the empty box     */
+
+  position: relative;
+  width: min(100%, 54rem);
+  margin-inline: auto;
+  filter: drop-shadow(0 6px 14px rgb(90 10 40 / 0.08));
+}
+
+.cta-ticket {
+  position: absolute;
+  left: var(--badge-x);
+  top: var(--badge-y);
+  width: var(--badge-w);
+  translate: -50% -50%;
+  rotate: var(--art-tilt);
+}
+
+.cta-ticket .app-store-badge {
+  width: 100%;
+  height: auto;
+}
+
+/* The hover lift for this badge moves along the ticket's own angle. */
+.cta-ticket:hover {
+  transform: translateY(-2px);
+}
+
+/* On phones the box on the ticket is too small to tap, so the badge drops
+   below the ticket, upright, at normal size. */
+@media (max-width: 40rem) {
+  .cta-ticket {
+    position: static;
+    display: block;
+    width: fit-content;
+    margin: var(--space-md) auto 0;
+    translate: none;
+    rotate: none;
+  }
+  .cta-ticket .app-store-badge {
+    width: auto;
+    height: 3rem;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   9. Reviews: horizontal track that runs off the right edge
+   --------------------------------------------------------------------------- */
+
+.reviews {
+  padding-block: var(--space-xl);
+}
+
+.reviews .section-title {
+  margin-left: clamp(0rem, 4vw, 3rem);
+}
+
+.reviews-track {
+  /* Left edge of the first card. Lower --edge-nudge to move the cards
+     further left, raise it to move them right. */
+  --edge-nudge: -0.5rem;
+  --edge: max(var(--space-md), (100vw - var(--container)) / 2 + var(--edge-nudge));
+
+  display: flex;
+  gap: clamp(1rem, 3vw, 2rem);
   margin-top: var(--space-lg);
+  padding: 0.5rem var(--edge) var(--space-md);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--edge);
+  /* Scrollbar: thin and faint. Change the last number (0.3) for more/less opacity. */
+  scrollbar-width: thin;
+  scrollbar-color: rgb(196 130 158 / 0.3) transparent;
+}
+
+/* Safari and older Chromium use these instead of scrollbar-color. */
+.reviews-track::-webkit-scrollbar {
+  height: 6px;
+}
+.reviews-track::-webkit-scrollbar-track {
+  background: transparent;
+}
+.reviews-track::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: rgb(196 130 158 / 0.3);
+}
+
+.review {
+  flex: 0 0 min(85vw, 31rem);
+  margin: 0;
+  scroll-snap-align: start;
+}
+
+.review-card {
+  min-height: 15rem;
+  padding: 1.75rem 1.75rem 1.5rem;
+  border-radius: var(--radius-lg);
+  background: #dfc1cd;
+  box-shadow: 0 3px 0 #873857;
+  color: #873857;
+}
+
+.review-title {
+  font-size: var(--step-1);
+  font-weight: 700;
+  color: #7b2d4c;
+  margin-bottom: var(--space-xs);
+}
+
+.review-body {
+  margin: 0;
+  font-size: var(--step--1);
+  line-height: 1.6;
+}
+
+.review-body ol {
+  margin: 0;
+  padding-left: 1.75rem;
+}
+
+/* ---------------------------------------------------------------------------
+   10. Team: six tilted cards with a black outline
+   --------------------------------------------------------------------------- */
+
+.team {
+  padding-block: var(--space-lg) var(--space-xl);
+}
+
+.team-label {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: var(--step-1);
+  color: #111;
+  margin-bottom: var(--space-lg);
+}
+
+.team-row {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-md);
+  margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.roadmap-item {
-  display: grid;
-  gap: 0.15rem;
-  padding: var(--space-md);
-  border-radius: var(--radius-md);
-  background: var(--surface);
-  box-shadow: var(--shadow-soft);
+.team-card {
+  position: relative;
+  rotate: var(--tilt, 0deg);
+  border: 2.5px solid #111;
+  border-radius: 1.75rem;
+  background: #fff;
+  overflow: hidden;
+  transition: rotate 250ms ease, translate 250ms ease;
 }
 
-.roadmap-item strong {
+.team-card:hover {
+  rotate: 0deg;
+  translate: 0 -4px;
+}
+
+.team-photo.asset-placeholder {
+  border: 0;
+  border-radius: 0;
+  padding-top: 4rem; /* keep the label below the name */
+}
+
+/* Name and role sit top-right, over the white part of the photo. */
+.team-meta {
+  position: absolute;
+  top: 0.6rem;
+  right: 1rem;
+  left: 1rem;
+  display: grid;
+  text-align: right;
+  line-height: 1.2;
+  color: #111;
+}
+
+.team-meta strong {
   font-size: var(--step-0);
-  color: var(--magenta-900);
 }
 
-.roadmap-item span {
+.team-meta span {
   font-size: var(--step--1);
-  color: var(--magenta-600);
 }
 
-/* ---------------------------------------------------------------------------
-   Final call to action
-   --------------------------------------------------------------------------- */
-
-/* A paper card with a 1px plum edge, a dashed inner rule, and a perforation
-   with a half circle bitten out of each end. Stacked on a phone with the
-   perforation horizontal, split into stub and main above 48rem with the
-   perforation vertical, which is where a real ticket tears. */
-.ticket {
-  position: relative;
-  display: grid;
-  gap: var(--space-md);
-  justify-items: center;
-  padding: var(--space-lg) var(--space-md);
-  border: 1px solid var(--magenta-500);
-  border-radius: var(--radius-md);
-  background: var(--surface);
-  box-shadow: var(--shadow-soft);
-  text-align: center;
-}
-
-.ticket::before {
-  content: "";
-  position: absolute;
-  inset: 6px;
-  z-index: 0;
-  pointer-events: none;
-  border: 1px dashed rgb(150 60 96 / 0.4);
-  border-radius: calc(var(--radius-md) - 0.25rem);
-}
-
-.ticket-stub,
-.ticket-main {
-  position: relative;
-  z-index: 1;
-  display: grid;
-  gap: var(--space-sm);
-  justify-items: center;
-}
-
-.ticket-label {
-  font-size: var(--step--1);
-  font-weight: 600;
-  letter-spacing: var(--label-tracking);
-  text-transform: uppercase;
-  color: var(--magenta-600);
-}
-
-/* Pinyon Script's second and last appearance on the site. step-3 bottoms out
-   at 2rem, comfortably above the 28px floor the direction sets. */
-.ticket-script {
-  font-family: var(--font-script);
-  font-size: var(--step-3);
-  line-height: 1.1;
-  color: var(--magenta-500);
-}
-
-.ticket-perf {
-  position: relative;
-  z-index: 1;
-  justify-self: stretch;
-  width: calc(100% + 2 * var(--space-md));
-  margin-inline: calc(-1 * var(--space-md));
-  border-top: 1px dashed var(--magenta-400);
-}
-
-/* The two notches. Filled with the page colour and centred on the card edge,
-   so each reads as a half circle bitten out of it. */
-.ticket-perf::before,
-.ticket-perf::after {
-  content: "";
-  position: absolute;
-  top: 50%;
-  width: 1.25rem;
-  height: 1.25rem;
-  translate: 0 -50%;
-  border: 1px solid var(--magenta-500);
-  border-radius: var(--radius-pill);
-  background: var(--bg);
-}
-
-.ticket-perf::before {
-  left: -0.625rem;
-}
-
-.ticket-perf::after {
-  right: -0.625rem;
-}
-
-.ticket h2 {
-  font-size: var(--step-3);
-  max-width: 16ch;
-}
-
-@media (min-width: 48rem) {
-  .ticket {
-    grid-template-columns: auto 1px 1fr;
-    align-items: center;
-    gap: var(--space-lg);
-    padding: var(--space-xl) var(--space-lg);
+@media (min-width: 40rem) {
+  .team-row {
+    grid-template-columns: repeat(3, 1fr);
   }
+}
 
-  .ticket-perf {
-    width: 1px;
-    align-self: stretch;
-    margin-inline: 0;
-    margin-block: calc(-1 * var(--space-xl));
-    border-top: 0;
-    border-left: 1px dashed var(--magenta-400);
+@media (min-width: 64rem) {
+  .team-row {
+    display: flex;
+    gap: 0;
   }
-
-  .ticket-perf::before {
-    top: -0.625rem;
-    left: 50%;
-    translate: -50% 0;
-  }
-
-  .ticket-perf::after {
-    top: auto;
-    right: auto;
-    bottom: -0.625rem;
-    left: 50%;
-    translate: -50% 0;
+  .team-card {
+    flex: 1 1 0;
+    margin-inline: -0.25rem; /* cards touch and slightly overlap */
   }
 }
 
@@ -1137,7 +1280,9 @@ video {
     transition-duration: 0.01ms !important;
   }
 
-  .btn-primary:hover {
+  .app-store-link:hover,
+  .team-card:hover {
     transform: none;
+    translate: none;
   }
 }
