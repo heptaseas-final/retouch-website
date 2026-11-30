@@ -198,6 +198,12 @@
 
 import type { SiteAssetKey } from "./siteAssets";
 
+/** Media for <MediaSlot>: a clip, a still, or a labelled gap. */
+export type Media =
+  | { kind: "video"; src: string; poster?: string; alt: string }
+  | { kind: "image"; src: string; alt: string }
+  | { kind: "missing"; label: string; note: string };
+
 /* ---------------------------------------------------------------------------
    Hero
    --------------------------------------------------------------------------- */

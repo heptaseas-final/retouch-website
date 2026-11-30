@@ -1,3 +1,19 @@
+import heroPhonesSrc from "./assets/hero-phones.mp4";
+import hookHandMirrorSrc from "./assets/hook-hand-mirror.png";
+import hookPhoneLockscreenSrc from "./assets/hook-phone-lockscreen.png";
+import featureAutoZoomSrc from "./assets/feature-auto-zoom.mp4";
+import featureAutoLightSrc from "./assets/feature-auto-light.mp4";
+import featureSteadyViewSrc from "./assets/feature-steady-view.mp4";
+import featureOverallCheckSrc from "./assets/feature-overall-check.mp4";
+import ribbonSmoothZoomSrc from "./assets/ribbon-smooth-zoom.png";
+import ticketTryItSrc from "./assets/ticket-try-it.png";
+import lidiaSrc from "./assets/Lidia.png";
+import azkaSrc from "./assets/Azka.png";
+import davinSrc from "./assets/Davin.png";
+import alifSrc from "./assets/Alif.png";
+import gabySrc from "./assets/Gaby.png";
+import naylaSrc from "./assets/Nayla.png";
+
 /**
  * Every image, illustration and clip on the landing page, in one place.
  *
@@ -39,7 +55,8 @@ const PHONE_RATIO = "9 / 18.6";
 export const siteAssets = {
   /* ---- Hero ------------------------------------------------------------ */
   heroPhones: {
-    src: "src/assets/hero-phones.mp4",
+    src: heroPhonesSrc,
+    kind: "video",
     alt: "Two iPhones running Re-touch: one zoomed in on an eye, one replaying a full-length outfit check.",
     ratio: "520 / 450",
     label: "Hero: 2 HP miring (1 gambar gabungan)",
@@ -48,14 +65,14 @@ export const siteAssets = {
 
   /* ---- Hook ------------------------------------------------------------ */
   hookHandMirror: {
-    src: "src/assets/hook-hand-mirror.png",
+    src: hookHandMirrorSrc,
     alt: "",
     ratio: "485 / 520",
     label: "Ilustrasi cermin tangan pink (sudah miring, PNG transparan)",
     path: "src/assets/hook-hand-mirror.png",
   },
   hookPhone: {
-    src: "src/assets/hook-phone-lockscreen.png",
+    src: hookPhoneLockscreenSrc,
     alt: "An iPhone lock screen showing 9:41.",
     ratio: PHONE_RATIO,
     label: "HP lock screen (tegak, PNG transparan)",
@@ -64,7 +81,7 @@ export const siteAssets = {
 
   /* ---- Features (zig-zag) ---------------------------------------------- */
   featureAutoZoom: {
-    src: "src/assets/feature-auto-zoom.mp4",
+    src: featureAutoZoomSrc,
     kind: "video",
     alt: "Re-touch zoomed in on an eye as a finger comes close to it.",
     ratio: PHONE_RATIO,
@@ -72,14 +89,15 @@ export const siteAssets = {
     path: "src/assets/feature-auto-zoom.mp4",
   },
   featureAutoLight: {
-    src: "src/assets/feature-auto-light.mp4",
+    src: featureAutoLightSrc,
+    kind: "video",
     alt: "Re-touch with a white glow around a close-up of an eye being lined.",
     ratio: PHONE_RATIO,
     label: "Auto Light: mockup HP (tegak)",
     path: "src/assets/feature-auto-light.mp4",
   },
   featureSteadyView: {
-    src: "src/assets/feature-steady-view.mp4",
+    src: featureSteadyViewSrc,
     kind: "video",
     alt: "A hand holding a phone running Re-touch steady inside a moving car.",
     ratio: "5 / 3",
@@ -87,7 +105,8 @@ export const siteAssets = {
     path: "src/assets/feature-steady-view.mp4",
   },
   featureOverallCheck: {
-    src: "src/assets/feature-overall-check.mp4",
+    src: featureOverallCheckSrc,
+    kind: "video",
     alt: "Re-touch replaying a full-face check with Delete and Save buttons.",
     ratio: PHONE_RATIO,
     label: "Overall Check: mockup HP (tegak)",
@@ -103,14 +122,14 @@ export const siteAssets = {
 
   /* ---- Divider + ticket -------------------------------------------------- */
   ribbonSmoothZoom: {
-    src: "src/assets/ribbon-smooth-zoom.png",
+    src: ribbonSmoothZoomSrc,
     alt: "",
     ratio: "1667 / 180",
     label: "Divider pita teks miring (2 pita bersilang, full width)",
     path: "src/assets/ribbon-smooth-zoom.png",
   },
   ticketTryIt: {
-    src: "src/assets/ticket-try-it.png",
+    src: ticketTryItSrc,
     alt: "",
     ratio: "1130 / 330",
     label: "Tiket “Try it on your own face” (tegak, TANPA badge App Store)",
@@ -119,41 +138,47 @@ export const siteAssets = {
 
   /* ---- Team ------------------------------------------------------------ */
   teamLidia: {
-    src: "src/assets/lidia.png",
+    src: lidiaSrc,
     alt: "", // decorative: the name is printed on the card
     ratio: "4 / 5",
+    label: "Team: Lidia",
     path: "src/assets/Lidia.png",
   },
   teamAzka: {
-    src: "src/assets/Azka.png",
+    src: azkaSrc,
     alt: "", // decorative: the name is printed on the card
     ratio: "4 / 5",
+    label: "Team: Azka",
     path: "src/assets/Azka.png",
   },
   teamDavin: {
-    src: "src/assets/Davin.png",
-     // decorative: the name is printed on the card
+    src: davinSrc,
+    alt: "", // decorative: the name is printed on the card
     ratio: "4 / 5",
+    label: "Team: Davin",
     path: "src/assets/Davin.png",
   },
   teamAlif: {
-    src: "src/assets/Alif.png",
+    src: alifSrc,
     alt: "", // decorative: the name is printed on the card
     ratio: "4 / 5",
+    label: "Team: Alif",
     path: "src/assets/Alif.png",
   },
   teamGabriella: {
-    src: "src/assets/Gaby.png",
+    src: gabySrc,
     alt: "", // decorative: the name is printed on the card
     ratio: "4 / 5",
+    label: "Team: Gabriella",
     path: "src/assets/Gaby.png",
   },
   teamNaila: {
-    src: "src/assets/Nayla.png",
+    src: naylaSrc,
     alt: "", // decorative: the name is printed on the card
     ratio: "4 / 5",
+    label: "Team: Naila",
     path: "src/assets/Nayla.png",
   },
-} satisfies Record<SiteAsset>;
+} satisfies Record<string, SiteAsset>;
 
 export type SiteAssetKey = keyof typeof siteAssets;
