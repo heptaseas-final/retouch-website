@@ -196,7 +196,7 @@ export default function Home() {
       <section className="team" id="team" aria-labelledby="team-heading">
         <div className="container">
           <h2 className="team-label" id="team-heading">
-            Team
+            Our Team
           </h2>
           <ul className="team-row">
             {team.map((member) => (
