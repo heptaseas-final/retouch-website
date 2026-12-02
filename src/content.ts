@@ -345,7 +345,63 @@ export const reviews: Review[] = [
     title: "Good app idea",
     rating: 5,
     // TODO: the Figma frame crops this card. Paste the full review text here.
-    body: ["suprisingly the app is u… even didn't see through… good works!"],
+    body: ["suprisingly the app is useful and many people even didn't see through that idea and realization it, good works!"],
+  },
+  {
+    title: "the best mirror!!",
+    rating: 5,
+    body: [
+      "love the light feature, super helpful when doing touch ups in dark environment ^^",
+    ],
+  },
+  {
+    title: "every girl needs this!",
+    rating: 5,
+    body: [
+      "literally my pocket mirror but better. perfect mirror for makeup in any condition + hands-free outfit check. 10/10",
+    ],
+  },
+  {
+    title: "Simple and efficient",
+    rating: 5,
+    body: [
+      "I use it to check my makeup and overall look. The full body mirror feature is such a nice touch too. Simple app 😌",
+    ],
+  },
+  {
+    title: "Like a real mirror 🪞",
+    rating: 5,
+    body: [
+      "Really usefull for daily makeup like you using a real mirror, good idea! 👍🏼",
+    ],
+  },
+  {
+    title: "Helpful!!",
+    rating: 5,
+    body: [
+      "This app really helps me with my make up retouch. Especially since i cant wear my glasses while retouching my make up!!",
+    ],
+  },
+  {
+    title: "Interesting makeup mirror",
+    rating: 5,
+    body: [
+      "very interesting app! Now I can do my makeup easier especially when I need touch ups, I recommend this to my sister and she likes it!",
+    ],
+  },
+  {
+    title: "more than just a mirror! 🪞",
+    rating: 5,
+    body: [
+      "such a clever and useful app for everyday make-up-routines. the face detection feature is incredibly helpful, as it automatically identifies the areas that need a little retouch and zooms in for a closer look. i love how this app makes makeup touch-ups so much easier, definitely worth trying!💅🪞💖",
+    ],
+  },
+  {
+    title: "Love it!",
+    rating: 5,
+    body: [
+      "I absolutely love this app! Highly recommend it to all the girls who love doing their makeup or need a quick touch-up. No need for a mirror anymore, just use this app! The auto-zoom feature, extra lighting, and OOTD viewing option are all super helpful. Love it! ❤️",
+    ],
   },
 ];
 
@@ -361,12 +417,12 @@ export type TeamMember = {
 };
 
 export const team: TeamMember[] = [
-  { name: "Lidia Julian", role: "Product Manager", asset: "teamLidia", tilt: -7 },
+  { name: "Lidia Julean", role: "Product Manager", asset: "teamLidia", tilt: -7 },
+  { name: "Naila lauza", role: "Co-Product Manager", asset: "teamNaila", tilt: 0 },
   { name: "Azka Azkia", role: "Product Designer", asset: "teamAzka", tilt: 3 },
   { name: "Davin", role: "Tech Lead", asset: "teamDavin", tilt: 0 },
   { name: "Alif Tito", role: "iOS Engineer", asset: "teamAlif", tilt: 4 },
   { name: "Gabriella", role: "iOS Engineer", asset: "teamGabriella", tilt: -4 },
-  { name: "Naila lauza", role: "Support System", asset: "teamNaila", tilt: 0 },
 ];
 
 export const faq = [
